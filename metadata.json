@@ -1,0 +1,6 @@
+{
+  "name": "DocuVault Multi-Agent Knowledge Synthesizer",
+  "description": "Platform sintesis pengetahuan multi-dokumen berbasis 4 Agen AI spesialis untuk mengekstrak fakta, mendeteksi kontradiksi, menyusun laporan master, dan mengaudit akurasi sitasi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

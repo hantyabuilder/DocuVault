@@ -1,0 +1,273 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F7F4EE;
+    color: #1C1917;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #F7F4EE;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom warm-paper scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4CCC0;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B8AE9E;
+}
+
+/* Editorial markdown styling inside paper synthesis canvas */
+.editorial-prose {
+  font-family: var(--font-sans);
+  color: #292524;
+  line-height: 1.72;
+  font-size: 0.95rem;
+}
+
+.editorial-prose h1 {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #0F172A;
+  margin-top: 0;
+  margin-bottom: 0.85rem;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.editorial-prose h2 {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #0F172A;
+  margin-top: 1.9rem;
+  margin-bottom: 0.65rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid #E5DFD3;
+  letter-spacing: -0.01em;
+}
+
+.editorial-prose h3 {
+  font-family: var(--font-sans);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: #1E293B;
+  margin-top: 1.3rem;
+  margin-bottom: 0.4rem;
+}
+
+.editorial-prose p {
+  margin-top: 0;
+  margin-bottom: 0.9rem;
+}
+
+.editorial-prose ul,
+.editorial-prose ol {
+  margin-top: 0.25rem;
+  margin-bottom: 1rem;
+  padding-left: 1.35rem;
+}
+
+.editorial-prose ul {
+  list-style-type: disc;
+}
+
+.editorial-prose ol {
+  list-style-type: decimal;
+}
+
+.editorial-prose li {
+  margin-bottom: 0.38rem;
+}
+
+.editorial-prose li > strong {
+  color: #0F172A;
+}
+
+.editorial-prose blockquote {
+  margin: 1.15rem 0;
+  padding: 0.85rem 1.15rem;
+  border-top: 1px solid #DDD5C7;
+  border-bottom: 1px solid #DDD5C7;
+  background-color: #F4F0E8;
+  font-family: var(--font-display);
+  font-style: italic;
+  color: #334155;
+}
+
+.editorial-prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.editorial-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  font-size: 0.875rem;
+}
+
+.editorial-prose th {
+  text-align: left;
+  font-weight: 600;
+  color: #0F172A;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1.5px solid #C8BFB0;
+  background-color: #F4F0E8;
+}
+
+.editorial-prose td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid #E5DFD3;
+  vertical-align: top;
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  background-color: #EFECE5;
+  color: #1E3A5F;
+  padding: 0.1rem 0.35rem;
+  border-radius: 3px;
+}
+
+.editorial-prose pre {
+  background-color: #1E293B;
+  color: #F8FAFC;
+  padding: 0.9rem 1rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin: 1rem 0;
+  font-size: 0.84rem;
+}
+
+.editorial-prose pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+.editorial-prose hr {
+  border: 0;
+  border-top: 1px solid #E5DFD3;
+  margin: 1.5rem 0;
+}
+
+.editorial-prose strong {
+  font-weight: 600;
+  color: #0F172A;
+}
+
+/* Compact prose inside chatbox */
+.chat-prose {
+  font-size: 0.89rem;
+  line-height: 1.62;
+  color: #292524;
+}
+
+.chat-prose h1,
+.chat-prose h2,
+.chat-prose h3 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  color: #0F172A;
+  margin-top: 0.75rem;
+  margin-bottom: 0.35rem;
+  font-size: 0.92rem;
+}
+
+.chat-prose p {
+  margin-top: 0;
+  margin-bottom: 0.55rem;
+}
+
+.chat-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.chat-prose ul,
+.chat-prose ol {
+  margin: 0.3rem 0 0.6rem;
+  padding-left: 1.2rem;
+}
+
+.chat-prose ul {
+  list-style-type: disc;
+}
+
+.chat-prose ol {
+  list-style-type: decimal;
+}
+
+.chat-prose li {
+  margin-bottom: 0.25rem;
+}
+
+.chat-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.5rem 0;
+  font-size: 0.82rem;
+}
+
+.chat-prose th,
+.chat-prose td {
+  text-align: left;
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid #E5DFD3;
+}
+
+.chat-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  background-color: #EFECE5;
+  color: #1E3A5F;
+  padding: 0.08rem 0.3rem;
+  border-radius: 3px;
+}
+
+.chat-prose strong {
+  font-weight: 600;
+  color: #0F172A;
+}
